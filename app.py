@@ -1,71 +1,81 @@
 import streamlit as st
 
-from models.mission_data import MissionData
-from agents.mission_agent import MissionAgent
-from agents.fuel_agent import FuelAgent
-from agents.crew_agent import CrewAgent
-from agents.risk_agent import RiskAgent
-from agents.coordinator import MissionCoordinator
-
-
 st.set_page_config(
-    page_title="🚀 Space Mission Planner",
+    page_title="AI Space Mission Planner",
     page_icon="🚀",
-    layout="centered"
+    layout="wide"
 )
 
-st.title("🚀 Space Mission Planner")
-st.caption("Agentic AI-based mission planning system")
+# ------------------- SPACE THEME -------------------
 
-st.divider()
+st.markdown("""
+<style>
 
-# User Inputs
-destination = st.selectbox(
-    "🌍 Choose Destination",
-    ["Mars", "Moon", "LEO"]
-)
+.stApp {
+background: linear-gradient(to bottom,#020111,#000000);
+color:white;
+}
 
-mission_type = st.selectbox(
-    "🛰️ Mission Type",
-    ["Exploration", "Research", "Resupply"]
-)
+h1,h2,h3 {
+color:#00e5ff;
+}
 
-payload_weight = st.slider(
-    "📦 Payload Weight (kg)",
-    min_value=50,
-    max_value=1000,
-    step=50
-)
+.main-title {
+text-align:center;
+font-size:60px;
+font-weight:bold;
+margin-top:100px;
+}
 
-if st.button("🧠 Plan Mission"):
-    # Create mission
-    mission = MissionData(
-        destination=destination,
-        mission_type=mission_type,
-        payload_weight=payload_weight
-    )
+.subtitle {
+text-align:center;
+font-size:22px;
+color:#cfd8dc;
+}
 
-    # Agents
-    coordinator = MissionCoordinator(
-        mission_agent=MissionAgent(),
-        fuel_agent=FuelAgent(),
-        crew_agent=CrewAgent(),
-        risk_agent=RiskAgent()
-    )
+.launch-btn{
+display:flex;
+justify-content:center;
+margin-top:40px;
+}
 
-    # Execute planning
-    mission = coordinator.execute(mission)
+</style>
+""", unsafe_allow_html=True)
 
-    st.success("Mission planned successfully 🚀")
+# ------------------- LANDING PAGE -------------------
 
-    # Display results
-    st.subheader("📊 Mission Summary")
-    st.text(mission.summary())
+st.markdown('<div class="main-title">🚀 AI Space Mission Planner</div>', unsafe_allow_html=True)
 
-    st.subheader("🧠 Agent Decisions")
-    for d in mission.decision_log:
-        st.write("•", d)
+st.markdown('<div class="subtitle">Autonomous Multi-Agent Mission Planning System</div>', unsafe_allow_html=True)
 
-    st.subheader("🤖 Agent Reasoning")
-    for agent, reason in mission.agent_reasoning.items():
-        st.write(f"**{agent}**: {reason}")
+st.write("")
+st.write("")
+st.write("")
+
+col1,col2,col3 = st.columns([1,2,1])
+
+with col2:
+    st.image("https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg", width=200)
+
+st.write("")
+st.write("")
+
+st.markdown("""
+### 🌌 System Overview
+
+This platform simulates an **AI-driven space mission planning system** inspired by real aerospace mission design workflows.
+
+The system integrates multiple intelligent agents:
+
+- 🧠 Mission Planning Agent  
+- ⛽ Fuel Optimization Agent  
+- 👨‍🚀 Crew Assignment Agent  
+- ⚠ Risk Assessment Agent  
+
+Together they evaluate mission feasibility, resource requirements, and operational risks.
+""")
+
+st.write("")
+st.write("")
+
+st.success("Use the sidebar to navigate to the Mission Dashboard →")
